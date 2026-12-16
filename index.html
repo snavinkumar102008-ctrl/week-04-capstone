@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>SpendWise - Smart Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<a href="#mainContent" class="skip-link">
+    Skip to main content
+</a>
+
+<header class="header">
+    <div class="brand">
+        <div class="logo">₹</div>
+        <div>
+            <h1>SpendWise</h1>
+            <p>Smart Expense Tracker</p>
+        </div>
+    </div>
+
+    <button id="exportBtn" type="button">
+        Export CSV
+    </button>
+</header>
+
+<main id="mainContent" class="container">
+
+    <section class="welcome">
+        <span class="tag">PERSONAL FINANCE DASHBOARD</span>
+        <h2>Financial Overview</h2>
+        <p>Track your income, expenses and balance.</p>
+    </section>
+
+    <!-- Dashboard Cards -->
+
+    <section class="stats-grid" aria-label="Financial summary">
+
+        <div class="stat-card balance">
+            <p>Total Balance</p>
+            <h2 id="totalBalance">₹0.00</h2>
+            <span>Available balance</span>
+        </div>
+
+        <div class="stat-card income">
+            <p>Total Income</p>
+            <h2 id="totalIncome">₹0.00</h2>
+            <span>Money received</span>
+        </div>
+
+        <div class="stat-card expense">
+            <p>Total Expenses</p>
+            <h2 id="totalExpense">₹0.00</h2>
+            <span>Money spent</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Transactions</p>
+            <h2 id="totalTransactions">0</h2>
+            <span>Total records</span>
+        </div>
+
+    </section>
+
+    <div class="dashboard-grid">
+
+        <!-- Transaction Form -->
+
+        <section class="panel">
+
+            <h2 id="formTitle">Add Transaction</h2>
+
+            <form id="transactionForm">
+
+                <label for="description">Description</label>
+                <input
+                    type="text"
+                    id="description"
+                    placeholder="e.g. Lunch"
+                    maxlength="80"
+                    required
+                >
+
+                <label for="amount">Amount (₹)</label>
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Enter amount"
+                    min="0.01"
+                    max="100000000"
+                    step="0.01"
+                    required
+                >
+
+                <label for="type">Transaction Type</label>
+                <select id="type" required>
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                </select>
+
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">Select category</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Education">Education</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Allowance">Allowance</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Others">Others</option>
+                </select>
+
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+
+                <p id="formError" role="alert"></p>
+
+                <button type="submit" id="submitBtn"
+                    class="primary-btn">
+                    + Add Transaction
+                </button>
+
+                <button type="button" id="cancelEdit" hidden>
+                    Cancel Edit
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Expense Analytics -->
+
+        <section class="panel">
+
+            <h2>Expense Analytics</h2>
+            <p class="muted">Spending by category</p>
+
+            <div id="expenseChart">
+                <div class="empty-state">
+                    No expenses recorded yet.
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- Transaction History -->
+
+    <section class="panel history-panel">
+
+        <div class="section-header">
+            <h2>Transaction History</h2>
+            <span id="recordCount">0 records</span>
+        </div>
+
+        <div class="filters">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search transactions..."
+                aria-label="Search transactions"
+            >
+
+            <select id="filterType"
+                aria-label="Filter transaction type">
+                <option value="all">All Transactions</option>
+                <option value="income">Income</option>
+                <option value="expense">Expenses</option>
+            </select>
+
+        </div>
+
+        <div id="transactionList">
+
+            <div class="empty-state">
+                <h3>No transactions yet</h3>
+                <p>Add your first transaction to get started.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div id="toast" role="status"
+        aria-live="polite"></div>
+
+</main>
+
+<footer>
+    <p>SpendWise • Smart Expense Tracker</p>
+    <p>Week 04 - SaaS & Engineering Capstone</p>
+    <p>Data is stored locally in your browser.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
